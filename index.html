@@ -43,6 +43,10 @@
       </div>
 
       <div class="nav-actions">
+        <button class="nav-btn veg-toggle-btn" id="vegToggleBtn" aria-label="Toggle Pure Vegetarian mode" title="Pure Vegetarian">
+          <span class="veg-dot"></span>
+          <span class="veg-btn-label">Veg</span>
+        </button>
         <button class="nav-btn fav-btn" id="favToggleBtn" aria-label="My Favorites">
           <i class="fas fa-heart"></i>
           <span class="fav-badge" id="favCount" style="display:none">0</span>
@@ -88,6 +92,9 @@
         <button class="quick-tag" data-query="sushi">Sushi</button>
         <button class="quick-tag" data-query="tacos">Tacos</button>
         <button class="quick-tag" data-query="curry">Curry</button>
+        <button class="veg-hero-tag" id="vegHeroTag">
+          <span class="veg-dot"></span> Pure Vegetarian
+        </button>
       </div>
     </div>
     <a class="hero-scroll-hint" href="#mainContent" aria-label="Scroll down">
@@ -98,6 +105,15 @@
 
   <!-- ========== MAIN CONTENT ========== -->
   <main class="main-content" id="mainContent">
+
+    <!-- Veg mode active banner -->
+    <div class="veg-mode-banner hidden" id="vegModeBanner">
+      <span class="veg-dot"></span>
+      <strong>Pure Vegetarian Mode</strong> — showing only vegetarian recipes
+      <button class="veg-banner-dismiss" id="vegBannerDismiss" aria-label="Turn off vegetarian mode">
+        <i class="fas fa-times"></i> Turn off
+      </button>
+    </div>
 
     <!-- Section header (shown after search) -->
     <div class="section-header hidden" id="sectionHeader">
