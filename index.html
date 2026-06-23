@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlavorQuest — Food Recipe Finder</title>
+  <meta name="description" content="Discover thousands of delicious recipes from around the world. Search by name, explore cuisines, and save your favorites." />
+  <meta property="og:title" content="FlavorQuest — Food Recipe Finder" />
+  <meta property="og:description" content="Discover thousands of delicious recipes from around the world." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a class="nav-logo" href="#hero">
+        <span class="logo-icon">🍽️</span>
+        <span class="logo-text">FlavorQuest</span>
+      </a>
+
+      <div class="nav-search-wrap">
+        <div class="search-box">
+          <i class="fas fa-search search-icon"></i>
+          <input
+            type="text"
+            id="navSearchInput"
+            class="search-input"
+            placeholder="Search recipes…"
+            autocomplete="off"
+            aria-label="Search recipes"
+          />
+          <button class="search-clear-btn" id="navClearBtn" aria-label="Clear search">
+            <i class="fas fa-times"></i>
+          </button>
+          <div class="suggestions-dropdown" id="navSuggestions"></div>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button class="nav-btn fav-btn" id="favToggleBtn" aria-label="My Favorites">
+          <i class="fas fa-heart"></i>
+          <span class="fav-badge" id="favCount" style="display:none">0</span>
+        </button>
+        <button class="nav-btn theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+          <i class="fas fa-moon" id="themeIcon"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Discover · Cook · Savor</p>
+      <h1 class="hero-title">Find Your Next<br /><span class="hero-accent">Favorite Recipe</span></h1>
+      <p class="hero-subtitle">Explore thousands of dishes from every corner of the world — from quick weeknight dinners to weekend feasts.</p>
+      <div class="hero-search-row">
+        <div class="search-box hero-search-box">
+          <i class="fas fa-search search-icon"></i>
+          <input
+            type="text"
+            id="heroSearchInput"
+            class="search-input"
+            placeholder='Try "pasta", "chicken", "sushi"…'
+            autocomplete="off"
+            aria-label="Search recipes"
+          />
+          <button class="search-clear-btn" id="heroClearBtn" aria-label="Clear">
+            <i class="fas fa-times"></i>
+          </button>
+          <div class="suggestions-dropdown" id="heroSuggestions"></div>
+        </div>
+        <button class="btn btn-primary hero-search-btn" id="heroSearchBtn">
+          <i class="fas fa-search"></i> Search
+        </button>
+      </div>
+      <div class="hero-tags">
+        <span class="hero-tag-label">Popular:</span>
+        <button class="quick-tag" data-query="pasta">Pasta</button>
+        <button class="quick-tag" data-query="chicken">Chicken</button>
+        <button class="quick-tag" data-query="sushi">Sushi</button>
+        <button class="quick-tag" data-query="tacos">Tacos</button>
+        <button class="quick-tag" data-query="curry">Curry</button>
+      </div>
+    </div>
+    <a class="hero-scroll-hint" href="#mainContent" aria-label="Scroll down">
+      <span>Scroll to explore</span>
+      <i class="fas fa-chevron-down bounce"></i>
+    </a>
+  </section>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="main-content" id="mainContent">
+
+    <!-- Section header (shown after search) -->
+    <div class="section-header hidden" id="sectionHeader">
+      <div class="section-header-left">
+        <h2 class="section-title" id="sectionTitle">Results</h2>
+        <span class="result-count" id="resultCount"></span>
+      </div>
+      <button class="btn btn-outline btn-sm" id="clearResultsBtn">
+        <i class="fas fa-arrow-left"></i> Back
+      </button>
+    </div>
+
+    <!-- Favorites panel -->
+    <div class="fav-panel hidden" id="favPanel">
+      <div class="fav-panel-header">
+        <h2><i class="fas fa-heart"></i> My Favorites</h2>
+        <button class="btn btn-ghost btn-sm" id="closeFavPanel" aria-label="Close">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="recipe-grid" id="favGrid"></div>
+      <div class="empty-state hidden" id="favEmpty">
+        <div class="empty-icon">💔</div>
+        <h3>No favorites yet</h3>
+        <p>Heart a recipe to save it here for later.</p>
+      </div>
+    </div>
+
+    <!-- Skeleton loading -->
+    <div class="skeleton-grid hidden" id="skeletonGrid">
+      <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line w-80"></div><div class="skeleton-line w-50"></div><div class="skeleton-line w-60"></div></div></div>
+      <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line w-80"></div><div class="skeleton-line w-50"></div><div class="skeleton-line w-60"></div></div></div>
+      <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line w-80"></div><div class="skeleton-line w-50"></div><div class="skeleton-line w-60"></div></div></div>
+      <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line w-80"></div><div class="skeleton-line w-50"></div><div class="skeleton-line w-60"></div></div></div>
+      <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line w-80"></div><div class="skeleton-line w-50"></div><div class="skeleton-line w-60"></div></div></div>
+      <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line w-80"></div><div class="skeleton-line w-50"></div><div class="skeleton-line w-60"></div></div></div>
+    </div>
+
+    <!-- Error state -->
+    <div class="error-state hidden" id="errorState">
+      <div class="empty-icon">🔍</div>
+      <h3 id="errorTitle">No recipes found</h3>
+      <p id="errorMsg">Try a different search term — maybe "chicken", "pasta", or "salad".</p>
+      <button class="btn btn-primary" id="errorRetryBtn">Try Something Else</button>
+    </div>
+
+    <!-- Recipe results grid -->
+    <div class="recipe-grid hidden" id="recipeGrid"></div>
+
+    <!-- Featured / welcome state -->
+    <div class="featured-section" id="featuredSection">
+      <div class="featured-header">
+        <h2 class="section-title">Explore by Cuisine</h2>
+        <p class="section-subtitle">Click a cuisine to browse dishes from that part of the world</p>
+      </div>
+      <div class="cuisine-grid">
+        <button class="cuisine-card" data-query="chicken" aria-label="Italian">
+          <span class="cuisine-flag">🇮🇹</span><span class="cuisine-name">Italian</span>
+        </button>
+        <button class="cuisine-card" data-query="sushi" aria-label="Japanese">
+          <span class="cuisine-flag">🇯🇵</span><span class="cuisine-name">Japanese</span>
+        </button>
+        <button class="cuisine-card" data-query="tacos" aria-label="Mexican">
+          <span class="cuisine-flag">🇲🇽</span><span class="cuisine-name">Mexican</span>
+        </button>
+        <button class="cuisine-card" data-query="curry" aria-label="Indian">
+          <span class="cuisine-flag">🇮🇳</span><span class="cuisine-name">Indian</span>
+        </button>
+        <button class="cuisine-card" data-query="pad thai" aria-label="Thai">
+          <span class="cuisine-flag">🇹🇭</span><span class="cuisine-name">Thai</span>
+        </button>
+        <button class="cuisine-card" data-query="moussaka" aria-label="Greek">
+          <span class="cuisine-flag">🇬🇷</span><span class="cuisine-name">Greek</span>
+        </button>
+        <button class="cuisine-card" data-query="croissant" aria-label="French">
+          <span class="cuisine-flag">🇫🇷</span><span class="cuisine-name">French</span>
+        </button>
+        <button class="cuisine-card" data-query="noodles" aria-label="Chinese">
+          <span class="cuisine-flag">🇨🇳</span><span class="cuisine-name">Chinese</span>
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ========== RECIPE DETAIL MODAL ========== -->
+  <div class="modal-overlay hidden" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modalClose" aria-label="Close modal">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div class="modal-hero">
+        <img class="modal-img" id="modalImg" src="" alt="" loading="lazy" />
+        <div class="modal-hero-overlay">
+          <div class="modal-badges" id="modalBadges"></div>
+          <h2 class="modal-title" id="modalTitle"></h2>
+          <div class="modal-meta" id="modalMeta"></div>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-actions-row">
+          <button class="btn btn-heart" id="modalFavBtn">
+            <i class="fas fa-heart"></i>
+            <span id="modalFavLabel">Save to Favorites</span>
+          </button>
+          <a class="btn btn-youtube hidden" id="modalYouTubeBtn" href="#" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-youtube"></i> Watch on YouTube
+          </a>
+        </div>
+
+        <div class="modal-columns">
+          <div class="modal-col">
+            <h3 class="modal-section-title"><i class="fas fa-list-ul"></i> Ingredients</h3>
+            <ul class="ingredients-list" id="ingredientsList"></ul>
+          </div>
+          <div class="modal-col instructions-col">
+            <h3 class="modal-section-title"><i class="fas fa-utensils"></i> Instructions</h3>
+            <div class="instructions-body" id="instructionsBody"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="footer-logo" href="#hero">
+          <span class="logo-icon">🍽️</span>
+          <span class="logo-text">FlavorQuest</span>
+        </a>
+        <p class="footer-tagline">Discover, cook, and share the flavors of the world.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Instagram" class="social-link"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube" class="social-link"><i class="fab fa-youtube"></i></a>
+          <a href="#" aria-label="Pinterest" class="social-link"><i class="fab fa-pinterest"></i></a>
+          <a href="#" aria-label="X / Twitter" class="social-link"><i class="fab fa-x-twitter"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-links-group">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#" class="footer-quick-link" data-query="pasta">Pasta Dishes</a></li>
+          <li><a href="#" class="footer-quick-link" data-query="seafood">Seafood</a></li>
+          <li><a href="#" class="footer-quick-link" data-query="dessert">Desserts</a></li>
+          <li><a href="#" class="footer-quick-link" data-query="salad">Salads</a></li>
+          <li><a href="#" class="footer-quick-link" data-query="soup">Soups</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-group">
+        <h4>Cuisines</h4>
+        <ul>
+          <li><a href="#" class="footer-quick-link" data-query="Italian">Italian</a></li>
+          <li><a href="#" class="footer-quick-link" data-query="Japanese">Japanese</a></li>
+          <li><a href="#" class="footer-quick-link" data-query="Mexican">Mexican</a></li>
+          <li><a href="#" class="footer-quick-link" data-query="Indian">Indian</a></li>
+          <li><a href="#" class="footer-quick-link" data-query="Thai">Thai</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-group">
+        <h4>About</h4>
+        <ul>
+          <li><a href="https://www.themealdb.com" target="_blank" rel="noopener">TheMealDB API</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 FlavorQuest · Recipes powered by <a href="https://www.themealdb.com" target="_blank" rel="noopener">TheMealDB</a></p>
+    </div>
+  </footer>
+
+  <!-- ========== SCROLL TO TOP ========== -->
+  <button class="scroll-top-btn hidden" id="scrollTopBtn" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <script type="module" src="./src/script.js"></script>
+</body>
+</html>
